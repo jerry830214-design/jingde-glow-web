@@ -176,10 +176,11 @@
                 </button>
               </div>
 
-              <!-- 服務承諾 -->
-              <div class="grid grid-cols-2 gap-3 pt-2 text-xs theme-text-secondary">
-                <div class="p-3 rounded-lg theme-bg-secondary border theme-border">✦ 景德鎮高嶺土 1300°C 原窯燒製</div>
-                <div class="p-3 rounded-lg theme-bg-secondary border theme-border">✦ 實體掃碼免手提／港新馬順豐直發</div>
+              <!-- 購買鈕下方：三行定心丸 -->
+              <div class="p-4 rounded-xl theme-bg-secondary border theme-border text-xs theme-text-secondary space-y-2 leading-relaxed">
+                <div>✦ <strong class="theme-text-primary">破損包換：</strong>專屬高密度防震禮盒出貨，開箱破損 100% 免費補寄</div>
+                <div>✦ <strong class="theme-text-primary">售後權益：</strong>收貨享 7 天鑑賞期（保持商品與禮盒完整即可退換）</div>
+                <div>✦ <strong class="theme-text-primary">預約說明：</strong>首波限量開賣預約中（免先付款），檔期與出貨時間將於開賣前通知</div>
               </div>
             </div>
           </div>
@@ -222,19 +223,29 @@
         JGApp.addToCart(product.id, qty, note);
       });
 
-      // 規格表渲染
-      document.getElementById('product-specs-table').innerHTML = product.specs.map(s => `
+      // 規格表渲染（附帶手作微差真實聲明）
+      const specsHtml = product.specs.map(s => `
         <div class="grid grid-cols-1 sm:grid-cols-12 px-6 py-4 gap-1 sm:gap-4 text-xs sm:text-sm">
           <div class="sm:col-span-4 font-serif-tc font-bold theme-accent">${s.label}</div>
           <div class="sm:col-span-8 theme-text-primary">${s.value}</div>
         </div>
       `).join('');
+      const handmadeNoteHtml = `
+        <div class="px-6 py-5 bg-amber-500/5 border-t theme-border text-xs sm:text-sm leading-relaxed space-y-1.5">
+          <div class="font-serif-tc font-bold theme-accent">✦ 職人手作真實聲明（不完美才真實）</div>
+          <p class="theme-text-secondary">
+            每尊皆為景德鎮高嶺土生坯手工雕琢與 1300°C 高溫窯燒成器，<strong>釉色深淺、微小氣泡、底足自然修坯痕跡與鏤空弧度皆有細微差異</strong>，此乃手工瓷藝的真實印記，非模具壓製瑕疵，敬請欣賞每件作品的獨一無二。
+          </p>
+        </div>
+      `;
+      document.getElementById('product-specs-table').innerHTML = specsHtml + handmadeNoteHtml;
 
-      // 完整海報鑑賞長軸
+      // 完整海報鑑賞長軸（誠實標註示意／氛圍圖）
       document.getElementById('product-editorial-list').innerHTML = product.gallery.map(g => `
         <figure class="space-y-3">
           <div class="gallery-frame cursor-zoom-in" onclick="JGApp.openLightbox('${g.src}', '${g.caption}')">
             <img src="${g.src}" alt="${g.caption}">
+            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md text-[10px] font-medium bg-black/60 text-amber-100/90 backdrop-blur-sm">氛圍示意圖</span>
           </div>
           <figcaption class="font-serif-tc text-xs sm:text-sm theme-text-secondary text-center">${g.caption}</figcaption>
         </figure>

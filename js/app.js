@@ -551,25 +551,27 @@ const JGApp = {
               <span id="jg-cart-subtotal" class="font-serif-tc text-xl font-bold theme-accent">NT$ 0</span>
             </div>
             <button type="button" onclick="JGApp.handleCheckoutPreview()" class="w-full py-3.5 rounded-full text-sm font-semibold btn-primary tracking-wide">
-              前往結帳確認（Stripe 金流預備動線）
+              送出開賣優先預約（免先付款・專員聯繫）
             </button>
+            <p class="text-[11px] text-center theme-text-muted">預約階段無需預付任何款項，開賣或補貨時優先通知</p>
           </div>
         </div>
       </div>
 
-      <!-- 結帳預覽提示彈窗 (Phase 1 -> Phase 2 銜接展示) -->
+      <!-- 開賣預約登記提示彈窗 -->
       <div id="jg-checkout-toast" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 drawer-backdrop">
         <div class="theme-bg-surface border theme-border-strong rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs theme-accent-box">
-            ✦ 第一階段原型結帳動線驗證成功
+            ✦ 首波限量預約清單已暫存（免先付款）
           </div>
-          <h4 class="font-serif-tc text-xl font-bold theme-text-primary">訂單資料結構已備妥</h4>
+          <h4 class="font-serif-tc text-xl font-bold theme-text-primary">感謝您的預約登記</h4>
           <p id="jg-checkout-summary" class="text-xs theme-text-secondary leading-relaxed"></p>
-          <div class="p-3.5 rounded-xl theme-bg-secondary border theme-border text-xs theme-text-secondary space-y-1">
-            <div>• <strong>第二階段串接項目：</strong>Stripe 信用卡／Apple Pay 跨境金流</div>
-            <div>• <strong>物流保固：</strong>高密度專屬禮盒防碎包裝・順豐保價直發</div>
+          <div class="p-3.5 rounded-xl theme-bg-secondary border theme-border text-xs theme-text-secondary space-y-1.5 leading-relaxed">
+            <div>• <strong>付款說明：</strong>預約登記<strong>無須預付訂金</strong>，正式開賣時將通知您確認訂購。</div>
+            <div>• <strong>物流保固：</strong>高密度專屬禮盒防碎包裝，開箱破損 100% 免費補寄。</div>
           </div>
-          <div class="flex justify-end gap-3 pt-2">
+          <div class="flex flex-wrap justify-end gap-2.5 pt-2">
+            <a href="gifting.html#partner-form-section" class="px-4 py-2.5 rounded-full text-xs font-medium btn-outline">留下聯繫方式（專人通知）</a>
             <button onclick="document.getElementById('jg-checkout-toast').classList.add('hidden')" class="px-5 py-2.5 rounded-full text-xs font-semibold btn-primary">確認返回</button>
           </div>
         </div>
