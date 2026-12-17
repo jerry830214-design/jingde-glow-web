@@ -1,0 +1,296 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@300;400;500;600;700;900&display=swap');
+
+/* ==========================================================================
+   景德微光選品｜Jingde & Glow — 日／夜雙生（Day & Glow）藝廊級設計系統
+   Day Mode : 高嶺土素白雕塑藝廊 (Kaolin White Cube Gallery)
+   Glow Mode: 深夜琥珀微光守候暗室 (2700K Warm Sanctuary)
+   ========================================================================== */
+
+:root,
+html[data-theme="day"] {
+  --bg-primary: #F8F5EF;
+  --bg-secondary: #EFEAE0;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: rgba(255, 255, 255, 0.88);
+  --bg-glass: rgba(248, 245, 239, 0.84);
+  --text-primary: #1D1B18;
+  --text-secondary: #5C554C;
+  --text-muted: #8A8175;
+  --accent-primary: #9E6B2E;
+  --accent-secondary: #B88342;
+  --accent-soft: rgba(158, 107, 46, 0.10);
+  --accent-border: rgba(158, 107, 46, 0.30);
+  --border-subtle: rgba(29, 27, 24, 0.10);
+  --border-strong: rgba(29, 27, 24, 0.20);
+  --shadow-card: 0 18px 40px -15px rgba(45, 35, 22, 0.08);
+  --glow-ambient: rgba(217, 155, 67, 0.08);
+  --glow-strong: rgba(217, 155, 67, 0.0);
+  --btn-bg: #1D1B18;
+  --btn-text: #F8F5EF;
+  --btn-hover: #38332C;
+  --badge-bg: #EFEAE0;
+}
+
+html[data-theme="glow"] {
+  --bg-primary: #0B0C10;
+  --bg-secondary: #12141C;
+  --bg-surface: #161923;
+  --bg-surface-elevated: rgba(24, 27, 38, 0.92);
+  --bg-glass: rgba(11, 12, 16, 0.84);
+  --text-primary: #F3EFE6;
+  --text-secondary: #B8B0A2;
+  --text-muted: #7C756A;
+  --accent-primary: #F0B35A;
+  --accent-secondary: #F7CA7E;
+  --accent-soft: rgba(240, 179, 90, 0.14);
+  --accent-border: rgba(240, 179, 90, 0.38);
+  --border-subtle: rgba(243, 239, 230, 0.09);
+  --border-strong: rgba(240, 179, 90, 0.28);
+  --shadow-card: 0 24px 56px -12px rgba(0, 0, 0, 0.65), 0 0 38px -8px rgba(240, 179, 90, 0.14);
+  --glow-ambient: rgba(240, 179, 90, 0.22);
+  --glow-strong: rgba(245, 166, 55, 0.35);
+  --btn-bg: #F0B35A;
+  --btn-text: #0B0C10;
+  --btn-hover: #F7CA7E;
+  --badge-bg: #1E2230;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-tc {
+  font-family: 'Noto Serif TC', "Songti TC", "Source Han Serif TC", "PMingLiU", serif;
+}
+
+/* 藝廊人文敘事專用排印（提升留白與呼吸感） */
+.story-editorial-prose {
+  font-family: 'Noto Serif TC', "Songti TC", "Source Han Serif TC", serif;
+  line-height: 2.15;
+  letter-spacing: 0.055em;
+  font-weight: 350;
+  text-align: justify;
+}
+.story-editorial-prose p {
+  margin-bottom: 1.5rem;
+}
+.story-editorial-prose strong,
+.story-editorial-prose b {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+}
+
+/* 語意色彩工具類別 */
+.theme-bg-primary { background-color: var(--bg-primary); }
+.theme-bg-secondary { background-color: var(--bg-secondary); }
+.theme-bg-surface {
+  background-color: var(--bg-surface);
+  transition: background-color 0.55s ease, border-color 0.55s ease, box-shadow 0.55s ease, transform 0.4s ease;
+}
+.theme-glass {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.theme-text-primary { color: var(--text-primary); }
+.theme-text-secondary { color: var(--text-secondary); }
+.theme-text-muted { color: var(--text-muted); }
+.theme-accent { color: var(--accent-primary); }
+.theme-border { border-color: var(--border-subtle); }
+.theme-border-strong { border-color: var(--border-strong); }
+.theme-accent-box {
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-primary);
+}
+
+.btn-primary {
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-primary:hover {
+  background-color: var(--btn-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px var(--glow-ambient);
+}
+
+.btn-outline {
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  background: transparent;
+  transition: all 0.35s ease;
+}
+.btn-outline:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background-color: var(--accent-soft);
+}
+
+/* 日／夜雙生專屬顯示控制 */
+html[data-theme="day"] .glow-only {
+  display: none !important;
+}
+html[data-theme="glow"] .day-only {
+  display: none !important;
+}
+
+/* 首頁日夜雙生交疊畫框平滑淡入淡出 */
+.dual-stage-wrap {
+  position: relative;
+}
+.dual-stage-img {
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="day"] .stage-glow-img {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.02);
+}
+html[data-theme="day"] .stage-day-img {
+  opacity: 1;
+  transform: scale(1);
+}
+html[data-theme="glow"] .stage-day-img {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.02);
+}
+html[data-theme="glow"] .stage-glow-img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 2700K 呼吸微光光暈 (Glow Mode 啟動) */
+.ambient-halo {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--glow-strong) 0%, rgba(240, 179, 90, 0.08) 45%, transparent 72%);
+  filter: blur(36px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.85s ease;
+}
+html[data-theme="glow"] .ambient-halo {
+  opacity: 1;
+  animation: breatheGlow 5.5s ease-in-out infinite;
+}
+
+@keyframes breatheGlow {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+/* 3:4 藝廊畫框（完整保護繁體海報排印，絕不裁切標題） */
+.gallery-frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-secondary);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.45s ease,
+              border-color 0.45s ease;
+}
+.gallery-frame:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-border);
+}
+.gallery-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gallery-frame:hover img {
+  transform: scale(1.03);
+}
+
+/* 日／夜切換膠囊開關 */
+.mode-switch-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 9999px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.4s ease;
+}
+.mode-switch-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: all 0.35s ease;
+  color: var(--text-secondary);
+}
+html[data-theme="day"] .mode-switch-option[data-mode="day"] {
+  background-color: #1D1B18;
+  color: #F8F5EF;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+html[data-theme="glow"] .mode-switch-option[data-mode="glow"] {
+  background-color: #F0B35A;
+  color: #0B0C10;
+  font-weight: 600;
+  box-shadow: 0 0 16px rgba(240, 179, 90, 0.5);
+}
+
+/* 滑出式購物袋與燈箱遮罩 */
+.drawer-backdrop {
+  background-color: rgba(8, 9, 12, 0.62);
+  backdrop-filter: blur(6px);
+  transition: opacity 0.35s ease;
+}
+.cart-drawer-panel {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-left: 1px solid var(--border-subtle);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 細緻捲軸 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+

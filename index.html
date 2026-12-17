@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>景德微光選品｜Jingde &amp; Glow — 景德鎮手工陶瓷・光影貓咪・茶具選品</title>
+  <meta name="description" content="白天是一座安靜的立體雕塑，夜晚是為你守候的微光。源自景德鎮高嶺村純淨高嶺土與1300°C泥火淬煉，手工鏤空陶瓷貓咪情境燈與亮面白瓷妙趣貓壺。">
+  <script>
+    (function() {
+      var saved = localStorage.getItem('jg_theme') || 'day';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 全域導覽列 -->
+  <div id="site-header"></div>
+
+  <main class="flex-1 pt-20">
+    <!-- ==================== HERO：日／夜雙生沉浸藝廊展台 ==================== -->
+    <section class="relative overflow-hidden py-12 sm:py-20 lg:py-24 border-b theme-border">
+      <!-- 夜間微光背景呼吸光暈 -->
+      <div class="ambient-halo w-[520px] h-[520px] -top-20 right-0 lg:right-20"></div>
+      <div class="ambient-halo w-[360px] h-[360px] bottom-0 left-10"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          
+          <!-- 左側：品牌精神主張與日夜切換控制台 -->
+          <div class="lg:col-span-6 space-y-7">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-medium theme-accent-box">
+              <span class="w-2 h-2 rounded-full bg-current animate-pulse"></span>
+              <span class="day-only">DAYTIME SCULPTURE MODE｜日間立體瓷塑藝廊</span>
+              <span class="glow-only">2700K SANCTUARY MODE｜夜間守候微光結界</span>
+            </div>
+
+            <div class="space-y-4">
+              <p class="font-editorial text-sm sm:text-base tracking-[0.26em] uppercase theme-text-muted">
+                Jingdezhen Handcrafted Kaolin Porcelain
+              </p>
+              <h1 class="font-serif-tc text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.6] sm:leading-[1.65] lg:leading-[1.7] tracking-wider theme-text-primary">
+                白天是一座安靜的<span class="day-only theme-accent">立體雕塑</span><span class="glow-only">立體雕塑</span>，<br class="hidden sm:inline">
+                夜晚是為你守候的<span class="glow-only theme-accent">溫柔微光</span><span class="day-only">溫柔微光</span>。
+              </h1>
+            </div>
+
+            <p class="text-sm sm:text-base theme-text-secondary leading-relaxed max-w-xl">
+              取自景德鎮高嶺村純淨高嶺土（元代二元配方），老匠人於生坯窗口期一刀刀純手工鏤空雕琢，經 1300°C 高溫泥火燒結。拒絕廉價模具與樹脂量產，將千年瓷藝化為當代都會居所的陪伴結界。
+            </p>
+
+            <!-- 互動體驗行動按鈕 -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button type="button" onclick="JGApp.toggleTheme()" class="px-7 py-4 rounded-full text-sm font-semibold btn-primary flex items-center gap-2.5 shadow-lg cursor-pointer">
+                <span class="day-only">🌙 點亮夜晚微光（體驗關燈效果）</span>
+                <span class="glow-only">☀ 切換日間自然光（鑑賞白瓷雕塑）</span>
+              </button>
+              <a href="collections.html" class="px-7 py-4 rounded-full text-sm font-medium btn-outline">
+                探索全系列選品 →
+              </a>
+            </div>
+
+            <!-- 三大信任指標 -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t theme-border">
+              <div>
+                <div class="font-serif-tc text-lg sm:text-xl font-bold theme-accent">1300°C</div>
+                <div class="text-xs theme-text-muted mt-0.5">高溫還原泥火淬煉</div>
+              </div>
+              <div>
+                <div class="font-serif-tc text-lg sm:text-xl font-bold theme-accent">100% 手作</div>
+                <div class="text-xs theme-text-muted mt-0.5">生坯窗口期鏤空雕琢</div>
+              </div>
+              <div>
+                <div class="font-serif-tc text-lg sm:text-xl font-bold theme-accent">順豐保價</div>
+                <div class="text-xs theme-text-muted mt-0.5">台／港／新／馬防碎直發</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側：3:4 雙層日夜無縫交疊藝廊畫框（完整保留海報排印，0 裁切） -->
+          <div class="lg:col-span-6">
+            <div class="relative max-w-md mx-auto lg:max-w-lg">
+              <!-- 主展台 -->
+              <div class="gallery-frame dual-stage-wrap w-full shadow-2xl">
+                <img src="assets/concept_2_desk_tw.jpg" alt="日間書桌靈動白瓷貓咪燈"
+                     onclick="JGApp.openLightbox('assets/concept_2_desk_tw.jpg', '日間模式實景：桌上一隅靈動，白天是雅緻瓷塑')"
+                     class="dual-stage-img stage-day-img absolute inset-0 w-full h-full object-cover cursor-zoom-in">
+                <img src="assets/concept_1_nightstand_tw.jpg" alt="夜間床頭蔓生藤蔓微光貓咪燈"
+                     onclick="JGApp.openLightbox('assets/concept_1_nightstand_tw.jpg', '夜間微光實景：卸下一整天的喧囂，讓溫柔在黑夜裡悄然綻放')"
+                     class="dual-stage-img stage-glow-img absolute inset-0 w-full h-full object-cover cursor-zoom-in">
+              </div>
+
+              <!-- 左下懸浮狀態說明卡 -->
+              <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-8 sm:max-w-[270px] p-4 rounded-xl theme-bg-surface border theme-border-strong shadow-xl backdrop-blur-md">
+                <div class="day-only">
+                  <div class="text-[11px] font-semibold theme-accent tracking-wider uppercase">☀ Daylight View</div>
+                  <div class="font-serif-tc text-sm font-bold theme-text-primary mt-0.5">珠光高嶺白瓷・案頭雕塑</div>
+                  <p class="text-xs theme-text-secondary mt-1 leading-relaxed">不開燈時亦是一件溫潤如玉的日系侘寂軟裝藝術品。</p>
+                </div>
+                <div class="glow-only">
+                  <div class="text-[11px] font-semibold theme-accent tracking-wider uppercase">🌙 Sanctuary Glow</div>
+                  <div class="font-serif-tc text-sm font-bold theme-text-primary mt-0.5">手工卷草鏤空・滿牆藤蔓光影</div>
+                  <p class="text-xs theme-text-secondary mt-1 leading-relaxed">雙孔貓眼柔光漫射不刺眼，入夜即刻展開靜謐結界。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 雙軌精神主張：情緒微光 × 現代納福 ==================== -->
+    <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+        <p class="font-editorial text-xs tracking-[0.28em] uppercase theme-accent">Dual Spiritual Tracks</p>
+        <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold theme-text-primary">精神共鳴雙軌｜療癒微光與當代瑞獸</h2>
+        <p class="text-sm theme-text-secondary leading-relaxed">
+          抽離傳統古董瓷器的老氣與俗豔，將景德鎮千年泥火轉化為貼近當代生活的兩大器物美學。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+        <!-- 軌道 1：情緒軌道 -->
+        <div class="theme-bg-surface border theme-border rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="gallery-frame cursor-zoom-in" onclick="JGApp.openLightbox('assets/S__8118301_0_tw.jpg', '精密鏤空雕琢・點亮即是一幅光之藝術')">
+              <img src="assets/S__8118301_0_tw.jpg" alt="光影如畫牆面蔓生藤蔓">
+            </div>
+            <div class="gallery-frame cursor-zoom-in" onclick="JGApp.openLightbox('assets/S__8118304_0_tw.jpg', '七色流光・霧面純黑／幻彩霓虹／典雅鎏金')">
+              <img src="assets/S__8118304_0_tw.jpg" alt="七色流光獨具匠心">
+            </div>
+          </div>
+          <div class="space-y-3">
+            <span class="inline-block text-xs font-medium px-3 py-1 rounded-full theme-accent-box">TRACK 01｜情緒療癒軌道</span>
+            <h3 class="font-serif-tc text-xl sm:text-2xl font-bold theme-text-primary">中空鏤空陶瓷貓咪情境燈系列</h3>
+            <p class="text-sm theme-text-secondary leading-relaxed">
+              專為下班關燈後的獨處時刻而生。生坯手工雕琢的卷草花窗讓暖光自然流瀉於牆面，無論是霧面純黑、羊脂素白、典雅鎏金或幻彩霓虹，皆為居所點亮不刺眼的守候。
+            </p>
+            <div class="pt-2">
+              <a href="collections.html?cat=lamp" class="inline-flex items-center gap-2 text-sm font-semibold theme-accent hover:underline">
+                鑑賞全色系鏤空瓷燈 <span>→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 軌道 2：吉利軌道 -->
+        <div class="theme-bg-surface border theme-border rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="gallery-frame cursor-zoom-in" onclick="JGApp.openLightbox('assets/S__8118310_0_tw.jpg', '妙趣貓壺・吉祥入席｜仿生招財貓溫潤白瓷茶具')">
+              <img src="assets/S__8118310_0_tw.jpg" alt="妙趣貓壺吉祥入席">
+            </div>
+            <div class="gallery-frame cursor-zoom-in" onclick="JGApp.openLightbox('assets/concept_3_tea_ceremony_tw.jpg', '舉爪迎客，一注茶香敬日常')">
+              <img src="assets/concept_3_tea_ceremony_tw.jpg" alt="舉爪迎客一注茶香敬日常">
+            </div>
+          </div>
+          <div class="space-y-3">
+            <span class="inline-block text-xs font-medium px-3 py-1 rounded-full theme-accent-box">TRACK 02｜優雅納福軌道</span>
+            <h3 class="font-serif-tc text-xl sm:text-2xl font-bold theme-text-primary">妙趣貓壺・高溫亮面白瓷招財茶器</h3>
+            <p class="text-sm theme-text-secondary leading-relaxed">
+              以純淨溫潤的景德鎮亮面白瓷重塑東方招財瑞貓。舉爪仿生壺嘴出湯流暢、斷水俐落；平時靜置於茶席或玄關博古架，即是不落俗套、聚氣納祥的當代雕塑擺件。
+            </p>
+            <div class="pt-2">
+              <a href="product.html?id=teapot-lucky-cat" class="inline-flex items-center gap-2 text-sm font-semibold theme-accent hover:underline">
+                深入了解妙趣白瓷貓壺 <span>→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 嚴選主打藏品（動態載入） ==================== -->
+    <section class="py-20 theme-bg-secondary border-y theme-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <div>
+            <p class="font-editorial text-xs tracking-[0.28em] uppercase theme-accent">Curated Editions</p>
+            <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold theme-text-primary mt-1">藝廊常設選品</h2>
+          </div>
+          <a href="collections.html" class="text-sm font-medium theme-accent hover:underline">瀏覽全部 6 款藏品與禮盒 →</a>
+        </div>
+
+        <div id="home-featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 工藝護城河與品牌店鋪印記 ==================== -->
+    <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-5">
+          <div class="gallery-frame max-w-sm mx-auto cursor-zoom-in" onclick="JGApp.openLightbox('assets/shop_logo_text.jpg', '景德微光選品｜Jingde & Glow 品牌主視覺')">
+            <img src="assets/shop_logo_text.jpg" alt="景德微光選品 店鋪招牌視覺">
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-6">
+          <p class="font-editorial text-xs tracking-[0.28em] uppercase theme-accent">Brand Origin &amp; Craftsmanship</p>
+          <h2 class="font-serif-tc text-xl sm:text-2xl lg:text-[28px] font-bold theme-text-primary leading-snug whitespace-nowrap overflow-x-auto">
+            《泥火裡的千里尋白，照亮日常的微光》
+          </h2>
+          <blockquote class="pl-4 border-l-2 border-amber-500/80 font-serif-tc text-base sm:text-lg theme-text-primary leading-relaxed">
+            「真正的工藝，不該只被封存在博物館的玻璃櫃裡，而該走進當代人的生活，成為安頓心靈的陪伴。」
+          </blockquote>
+          <p class="text-sm theme-text-secondary leading-relaxed">
+            故事始於一位日本設計師對中華古典美學的執著探尋——跨越海峽走訪台灣與內地無數窯場，最終在世界瓷都<strong>江西景德鎮</strong>遇見沉睡千年的純淨高嶺土，經 <strong>1300°C 以上高溫窯火</strong>淬煉出「白如玉、薄如紙、聲如磬」的緻密質地，並於生坯窗口期手工雕琢，將日本當代極簡線條注入正統高溫白瓷工藝。
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 rounded-xl theme-bg-surface border theme-border">
+              <div class="font-serif-tc font-bold text-sm theme-accent mb-1">01. 純淨高嶺土</div>
+              <p class="text-xs theme-text-secondary leading-relaxed">元代二元配方高溫抗坍塌，胎質潔白致密如玉。</p>
+            </div>
+            <div class="p-4 rounded-xl theme-bg-surface border theme-border">
+              <div class="font-serif-tc font-bold text-sm theme-accent mb-1">02. 手工生坯鏤空</div>
+              <p class="text-xs theme-text-secondary leading-relaxed">匠人手作修坯切雕，光影邊緣柔和靈動不死板。</p>
+            </div>
+            <div class="p-4 rounded-xl theme-bg-surface border theme-border">
+              <div class="font-serif-tc font-bold text-sm theme-accent mb-1">03. 雙重血統美學</div>
+              <p class="text-xs theme-text-secondary leading-relaxed">融合日本極簡線條與景德千年泥火，融入當代軟裝。</p>
+            </div>
+          </div>
+
+          <div class="pt-3 flex flex-wrap gap-4">
+            <a href="craft.html" class="px-6 py-3 rounded-full text-sm font-semibold btn-primary">閱讀完整品牌故事與工藝 →</a>
+            <a href="gifting.html" class="px-6 py-3 rounded-full text-sm font-medium btn-outline">空間軟裝合作／企業禮贈</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 居家四大場域情境畫廊 ==================== -->
+    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t theme-border">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+        <p class="font-editorial text-xs tracking-[0.28em] uppercase theme-accent">Living Sanctuary</p>
+        <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold theme-text-primary">融入日常每一隅的微光與茶香</h2>
+        <p class="text-xs sm:text-sm theme-text-muted">點擊任一情境畫作，可開啟全螢幕高清燈箱細賞細節</p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="space-y-2.5">
+          <div class="gallery-frame cursor-zoom-in" onclick="JGApp.openLightbox('assets/S__8118303_0_tw.jpg', '玄關歸家儀式感：推開門，有一盞燈在等妳')">
+            <img src="assets/S__8118303_0_tw.jpg" alt="玄關歸家儀式感">
+          </div>
+          <p class="font-serif-tc text-xs sm:text-sm font-semibold theme-text-primary text-center">玄關｜歸家守候儀式感</p>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="gallery-frame cursor-zoom-in" onclick="JGApp.openLightbox('assets/S__8118302_0_tw.jpg', '深夜書房：夜讀伴侶・靜默守候')">
+            <img src="assets/S__8118302_0_tw.jpg" alt="夜讀伴侶靜默守候">
+          </div>
+          <p class="font-serif-tc text-xs sm:text-sm font-semibold theme-text-primary text-center">書案｜夜讀靜默相伴</p>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="gallery-frame cursor-zoom-in" onclick="JGApp.openLightbox('assets/S__8118311_0_tw.jpg', '午后茶席：舉爪注清茗・斷水俐落出湯順手')">
+            <img src="assets/S__8118311_0_tw.jpg" alt="舉爪注清茗閒坐品茶香">
+          </div>
+          <p class="font-serif-tc text-xs sm:text-sm font-semibold theme-text-primary text-center">茶席｜舉爪注茗斷水俐落</p>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="gallery-frame cursor-zoom-in" onclick="JGApp.openLightbox('assets/S__8118312_0_tw.jpg', '博古端景：招財迎福・鎮宅納祥雅韻')">
+            <img src="assets/S__8118312_0_tw.jpg" alt="招財迎福兼收雅韻">
+          </div>
+          <p class="font-serif-tc text-xs sm:text-sm font-semibold theme-text-primary text-center">廳堂｜鎮宅納祥開業賀禮</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 全域頁尾 -->
+  <div id="site-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const featuredIds = ['lamp-matte-black', 'lamp-pearl-white', 'lamp-royal-gold', 'teapot-lucky-cat'];
+      const grid = document.getElementById('home-featured-grid');
+      if (!grid) return;
+
+      grid.innerHTML = featuredIds.map(id => {
+        const p = JG_PRODUCTS.find(item => item.id === id);
+        if (!p) return '';
+        return `
+          <article class="theme-bg-surface border theme-border rounded-2xl overflow-hidden flex flex-col justify-between group">
+            <div>
+              <a href="product.html?id=${p.id}" class="block relative aspect-[3/4] overflow-hidden">
+                <img src="${p.coverImg}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-medium theme-glass border theme-border-strong theme-text-primary">
+                  ${p.badge}
+                </span>
+              </a>
+              <div class="p-5 space-y-2">
+                <div class="text-[11px] theme-accent font-medium">${p.categoryLabel}</div>
+                <a href="product.html?id=${p.id}" class="block font-serif-tc text-base font-bold theme-text-primary hover:underline line-clamp-2">
+                  ${p.name}
+                </a>
+                <p class="text-xs theme-text-secondary line-clamp-2 leading-relaxed">
+                  ${p.subtitle}
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t theme-border">
+              <div>
+                <span class="font-serif-tc text-lg font-bold theme-accent">${JGApp.formatCurrency(p.price)}</span>
+                <span class="text-xs theme-text-muted line-through ml-1.5">${JGApp.formatCurrency(p.originalPrice)}</span>
+              </div>
+              <button type="button" onclick="JGApp.addToCart('${p.id}', 1)" class="px-3.5 py-2 rounded-full text-xs font-semibold btn-primary cursor-pointer">
+                ＋ 選品袋
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    });
+  </script>
+</body>
+</html>
+

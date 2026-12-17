@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>藏品細節鑑賞｜景德微光選品 Jingde &amp; Glow</title>
+  <script>
+    (function() {
+      var saved = localStorage.getItem('jg_theme') || 'day';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div id="site-header"></div>
+
+  <main class="flex-1 pt-20">
+    <!-- 麵包屑導覽 -->
+    <div class="border-b theme-border theme-bg-secondary">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 text-xs theme-text-muted flex items-center gap-2">
+        <a href="index.html" class="hover:underline">藝廊首頁</a>
+        <span>/</span>
+        <a href="collections.html" class="hover:underline">全系列選品</a>
+        <span>/</span>
+        <span id="crumb-title" class="theme-text-primary font-medium truncate">藏品鑑賞</span>
+      </div>
+    </div>
+
+    <!-- 單品主資訊區 -->
+    <section class="relative overflow-hidden py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="ambient-halo w-[480px] h-[480px] top-10 left-0"></div>
+
+      <div id="product-detail-root" class="relative z-10"></div>
+    </section>
+
+    <!-- 規格表與完整繁體海報鑑賞長軸 -->
+    <section class="py-16 theme-bg-secondary border-t theme-border">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <!-- 工藝履歷規格表 -->
+        <div>
+          <p class="font-editorial text-xs tracking-[0.26em] uppercase theme-accent text-center">Specifications &amp; Provenance</p>
+          <h2 class="font-serif-tc text-2xl font-bold theme-text-primary text-center mt-1 mb-8">泥火履歷與器物規格</h2>
+          <div id="product-specs-table" class="theme-bg-surface border theme-border rounded-2xl divide-y theme-border overflow-hidden"></div>
+        </div>
+
+        <!-- 藝廊深度圖文鑑賞長軸 -->
+        <div>
+          <p class="font-editorial text-xs tracking-[0.26em] uppercase theme-accent text-center">Editorial Lookbook</p>
+          <h2 class="font-serif-tc text-2xl font-bold theme-text-primary text-center mt-1 mb-3">情境實拍與細節鑑賞</h2>
+          <p class="text-xs theme-text-muted text-center mb-10">點擊畫作可開啟全螢幕高清原圖</p>
+          <div id="product-editorial-list" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 延伸推薦 -->
+    <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t theme-border">
+      <div class="flex items-center justify-between mb-8">
+        <h3 class="font-serif-tc text-xl font-bold theme-text-primary">更多藝廊選品推薦</h3>
+        <a href="collections.html" class="text-xs font-medium theme-accent hover:underline">查看全部 →</a>
+      </div>
+      <div id="related-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-6"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || 'lamp-matte-black';
+      const product = JG_PRODUCTS.find(p => p.id === id) || JG_PRODUCTS[0];
+
+      document.title = `${product.name}｜景德微光選品 Jingde & Glow`;
+      document.getElementById('crumb-title').textContent = product.name;
+
+      // 同系列快速切換按鈕
+      const lampVariants = JG_PRODUCTS.filter(p => p.category === 'lamp');
+      const variantSelectorHtml = product.category === 'lamp' ? `
+        <div class="space-y-2 pt-2">
+          <div class="text-xs font-medium theme-text-secondary">快速切換同款鏤空燈釉色：</div>
+          <div class="flex flex-wrap gap-2">
+            ${lampVariants.map(v => `
+              <a href="product.html?id=${v.id}" class="px-3.5 py-2 rounded-lg text-xs border transition ${
+                v.id === product.id
+                  ? 'theme-accent-box font-semibold'
+                  : 'theme-border theme-text-secondary hover:opacity-80'
+              }">${v.finish.split(' ')[0]}</a>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      // 雙入禮盒自選色系下拉
+      const giftOptionHtml = product.id === 'gift-day-glow-duo' ? `
+        <div class="space-y-1.5 pt-2">
+          <label class="block text-xs font-medium theme-text-secondary">選擇禮盒內搭配的鏤空貓咪燈釉色：</label>
+          <select id="bundle-color-select" class="w-full rounded-lg px-3.5 py-2.5 text-xs theme-bg-surface theme-text-primary border theme-border-strong">
+            <option value="搭配：霧面純黑貓咪燈 ＋ 亮面白瓷貓壺">搭配：霧面純黑貓咪燈 ＋ 亮面白瓷貓壺</option>
+            <option value="搭配：羊脂素白貓咪燈 ＋ 亮面白瓷貓壺">搭配：羊脂素白貓咪燈 ＋ 亮面白瓷貓壺</option>
+            <option value="搭配：典雅鎏金貓咪燈 ＋ 亮面白瓷貓壺">搭配：典雅鎏金貓咪燈 ＋ 亮面白瓷貓壺</option>
+            <option value="搭配：幻彩霓虹貓咪燈 ＋ 亮面白瓷貓壺">搭配：幻彩霓虹貓咪燈 ＋ 亮面白瓷貓壺</option>
+          </select>
+        </div>
+      ` : '';
+
+      const detailRoot = document.getElementById('product-detail-root');
+      detailRoot.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <!-- 左側：3:4 主藝廊畫框 ＋ 縮圖列 -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="gallery-frame cursor-zoom-in" id="main-gallery-box">
+              <img id="main-product-img" src="${product.gallery[0].src}" alt="${product.name}">
+            </div>
+            <div class="grid grid-cols-4 gap-3">
+              ${product.gallery.map((g, idx) => `
+                <button type="button" data-src="${g.src}" data-cap="${g.caption}" class="thumb-btn aspect-[3/4] rounded-lg overflow-hidden border-2 transition cursor-pointer ${
+                  idx === 0 ? 'border-amber-500' : 'border-transparent opacity-70 hover:opacity-100'
+                }">
+                  <img src="${g.src}" alt="${g.caption}" class="w-full h-full object-cover">
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 右側：商品資訊與選購控制台 -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2.5">
+                <span class="px-3 py-1 rounded-full text-xs font-medium theme-accent-box">${product.badge}</span>
+                <span class="text-xs theme-text-muted font-mono">SKU: ${product.sku}</span>
+              </div>
+              <h1 class="font-serif-tc text-2xl sm:text-3xl font-bold theme-text-primary leading-snug pt-1">${product.name}</h1>
+              <p class="text-sm theme-text-secondary">${product.subtitle}</p>
+            </div>
+
+            <div class="flex items-baseline gap-3 pb-4 border-b theme-border">
+              <span class="font-serif-tc text-3xl font-bold theme-accent">${JGApp.formatCurrency(product.price)}</span>
+              <span class="text-sm theme-text-muted line-through">${JGApp.formatCurrency(product.originalPrice)}</span>
+              <span class="text-xs theme-text-muted ml-auto">含防碎精裝禮盒</span>
+            </div>
+
+            <!-- 日／夜雙生品鑑對照盒 -->
+            <div class="p-5 rounded-xl theme-bg-surface border theme-border-strong space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold theme-accent">
+                  <span class="day-only">☀ 當前視角：日間雕塑美學</span>
+                  <span class="glow-only">🌙 當前視角：夜間微光結界</span>
+                </span>
+                <button type="button" onclick="JGApp.toggleTheme()" class="text-xs underline theme-text-secondary hover:opacity-80 cursor-pointer">
+                  <span class="day-only">切換至夜間微光氛圍 →</span>
+                  <span class="glow-only">切換回日間自然光 →</span>
+                </button>
+              </div>
+              <p class="text-xs sm:text-sm theme-text-primary leading-relaxed day-only">${product.dayDesc}</p>
+              <p class="text-xs sm:text-sm theme-text-primary leading-relaxed glow-only">${product.glowDesc}</p>
+            </div>
+
+            ${variantSelectorHtml}
+            ${giftOptionHtml}
+
+            <!-- 數量與加入選品袋 -->
+            <div class="pt-3 space-y-4">
+              <div class="flex items-center gap-4">
+                <div class="inline-flex items-center border theme-border-strong rounded-full px-2 py-1.5">
+                  <button type="button" id="qty-minus" class="w-8 h-8 rounded-full hover:opacity-70 text-sm font-bold cursor-pointer">−</button>
+                  <span id="qty-val" class="w-10 text-center text-sm font-semibold">1</span>
+                  <button type="button" id="qty-plus" class="w-8 h-8 rounded-full hover:opacity-70 text-sm font-bold cursor-pointer">＋</button>
+                </div>
+                <button type="button" id="add-to-cart-main" class="flex-1 py-4 px-6 rounded-full text-sm font-semibold btn-primary shadow-lg cursor-pointer">
+                  加入藝廊選品袋
+                </button>
+              </div>
+
+              <!-- 服務承諾 -->
+              <div class="grid grid-cols-2 gap-3 pt-2 text-xs theme-text-secondary">
+                <div class="p-3 rounded-lg theme-bg-secondary border theme-border">✦ 景德鎮高嶺土 1300°C 原窯燒製</div>
+                <div class="p-3 rounded-lg theme-bg-secondary border theme-border">✦ 實體掃碼免手提／港新馬順豐直發</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // 縮圖與燈箱互動
+      let currentSrc = product.gallery[0].src;
+      let currentCap = product.gallery[0].caption;
+      const mainImg = document.getElementById('main-product-img');
+      const mainBox = document.getElementById('main-gallery-box');
+      const thumbs = document.querySelectorAll('.thumb-btn');
+
+      mainBox.addEventListener('click', () => {
+        JGApp.openLightbox(currentSrc, currentCap);
+      });
+
+      thumbs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentSrc = btn.getAttribute('data-src');
+          currentCap = btn.getAttribute('data-cap');
+          mainImg.src = currentSrc;
+          thumbs.forEach(b => b.className = 'thumb-btn aspect-[3/4] rounded-lg overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition cursor-pointer');
+          btn.className = 'thumb-btn aspect-[3/4] rounded-lg overflow-hidden border-2 border-amber-500 transition cursor-pointer';
+        });
+      });
+
+      // 數量與加入購物袋
+      let qty = 1;
+      const qtyVal = document.getElementById('qty-val');
+      document.getElementById('qty-minus').addEventListener('click', () => {
+        if (qty > 1) { qty--; qtyVal.textContent = qty; }
+      });
+      document.getElementById('qty-plus').addEventListener('click', () => {
+        qty++; qtyVal.textContent = qty;
+      });
+      document.getElementById('add-to-cart-main').addEventListener('click', () => {
+        const bundleSel = document.getElementById('bundle-color-select');
+        const note = bundleSel ? bundleSel.value : '';
+        JGApp.addToCart(product.id, qty, note);
+      });
+
+      // 規格表渲染
+      document.getElementById('product-specs-table').innerHTML = product.specs.map(s => `
+        <div class="grid grid-cols-1 sm:grid-cols-12 px-6 py-4 gap-1 sm:gap-4 text-xs sm:text-sm">
+          <div class="sm:col-span-4 font-serif-tc font-bold theme-accent">${s.label}</div>
+          <div class="sm:col-span-8 theme-text-primary">${s.value}</div>
+        </div>
+      `).join('');
+
+      // 完整海報鑑賞長軸
+      document.getElementById('product-editorial-list').innerHTML = product.gallery.map(g => `
+        <figure class="space-y-3">
+          <div class="gallery-frame cursor-zoom-in" onclick="JGApp.openLightbox('${g.src}', '${g.caption}')">
+            <img src="${g.src}" alt="${g.caption}">
+          </div>
+          <figcaption class="font-serif-tc text-xs sm:text-sm theme-text-secondary text-center">${g.caption}</figcaption>
+        </figure>
+      `).join('');
+
+      // 延伸推薦
+      const related = JG_PRODUCTS.filter(p => p.id !== product.id).slice(0, 3);
+      document.getElementById('related-grid').innerHTML = related.map(p => `
+        <a href="product.html?id=${p.id}" class="theme-bg-surface border theme-border rounded-xl overflow-hidden flex items-center gap-4 p-3 hover:border-amber-500/50 transition group">
+          <div class="w-20 aspect-[3/4] rounded-lg overflow-hidden shrink-0">
+            <img src="${p.coverImg}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition">
+          </div>
+          <div class="min-w-0">
+            <div class="text-[11px] theme-accent">${p.categoryLabel}</div>
+            <div class="font-serif-tc text-sm font-bold theme-text-primary line-clamp-2 mt-0.5">${p.name}</div>
+            <div class="font-serif-tc text-sm font-bold theme-accent mt-1.5">${JGApp.formatCurrency(p.price)}</div>
+          </div>
+        </a>
+      `).join('');
+    });
+  </script>
+</body>
+</html>
+
