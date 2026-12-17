@@ -81,7 +81,7 @@
 
           <!-- 右側：3:4 雙層日夜無縫交疊藝廊畫框（完整保留海報排印，0 裁切） -->
           <div class="lg:col-span-6">
-            <div class="relative max-w-md mx-auto lg:max-w-lg">
+            <div class="relative max-w-md mx-auto lg:max-w-lg group">
               <!-- 主展台 -->
               <div class="gallery-frame dual-stage-wrap w-full shadow-2xl">
                 <img src="assets/hero-three-cats.jpg" alt="三隻 Glow 貓亮燈實拍"
@@ -92,18 +92,9 @@
                      class="dual-stage-img stage-glow-img absolute inset-0 w-full h-full object-cover cursor-zoom-in">
               </div>
 
-              <!-- 左下懸浮狀態說明卡 -->
-              <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-8 sm:max-w-[270px] p-4 rounded-xl theme-bg-surface border theme-border-strong shadow-xl backdrop-blur-md">
-                <div class="day-only">
-                  <div class="text-[11px] font-semibold theme-accent tracking-wider uppercase">Glow｜藤貓の森</div>
-                  <div class="font-serif-tc text-sm font-bold theme-text-primary mt-0.5">三貓齊亮，微光陪伴</div>
-                  <p class="text-xs theme-text-secondary mt-1 leading-relaxed">白天是陶瓷擺飾，夜晚眼睛和藤蔓會發光。</p>
-                </div>
-                <div class="glow-only">
-                  <div class="text-[11px] font-semibold theme-accent tracking-wider uppercase">Glow｜藤貓の森</div>
-                  <div class="font-serif-tc text-sm font-bold theme-text-primary mt-0.5">三貓齊亮，微光陪伴</div>
-                  <p class="text-xs theme-text-secondary mt-1 leading-relaxed">白天是陶瓷擺飾，夜晚眼睛和藤蔓會發光。</p>
-                </div>
+              <!-- 左下小標籤 -->
+              <div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-full text-xs font-medium theme-bg-surface border theme-border-strong shadow-lg backdrop-blur-md transition-opacity duration-500 group-hover:opacity-0">
+                三貓齊亮，微光陪伴
               </div>
             </div>
           </div>
