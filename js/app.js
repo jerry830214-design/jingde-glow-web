@@ -384,14 +384,14 @@ const JGApp = {
           <!-- 品牌標誌 -->
           <a href="index.html" class="flex items-center gap-3 group shrink-0">
             <div class="w-10 h-10 rounded-full overflow-hidden border theme-border-strong shadow-sm shrink-0">
-              <img src="${JG_ASSETS.brandSign}" alt="景德微光選品" class="w-full h-full object-cover scale-125">
+              <img src="assets/glow-logo.gif" alt="GLOW" class="w-full h-full object-cover">
             </div>
             <div>
               <div class="font-serif-tc text-base sm:text-lg font-bold tracking-wider theme-text-primary leading-tight">
-                景德微光選品
+                GLOW
               </div>
               <div class="font-editorial text-[11px] sm:text-xs tracking-[0.2em] theme-accent uppercase">
-                Jingde &amp; Glow
+                @jingdeglow
               </div>
             </div>
           </a>
