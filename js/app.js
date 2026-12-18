@@ -462,7 +462,7 @@ const JGApp = {
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t theme-border text-sm">
                 <div><h4 class="font-serif-tc font-bold theme-text-primary mb-3">藝廊導覽</h4><ul class="space-y-2 theme-text-secondary"><li><a href="collections.html" class="hover:underline">藝廊商店</a></li><li><a href="craft.html" class="hover:underline">品牌故事</a></li></ul></div>
-                <div><h4 class="font-serif-tc font-bold theme-text-primary mb-3">陪伴系列</h4><ul class="space-y-2 theme-text-secondary"><li><a href="collections.html" class="hover:underline">藤貓の森</a></li></ul></div>
+                <div><h4 class="font-serif-tc font-bold theme-text-primary mb-3">陪伴系列</h4><ul class="space-y-2 theme-text-secondary"><li><a href="product.html" class="hover:underline">藤貓の森</a></li></ul></div>
                 <div><h4 class="font-serif-tc font-bold theme-text-primary mb-3">聯絡我們</h4><ul class="space-y-2 theme-text-secondary"><li><a href="gifting.html" class="hover:underline">企業禮贈諮詢</a></li><li><a href="mailto:asd900079@ssunion.com.tw" class="hover:underline">asd900079@ssunion.com.tw</a></li><li>禮拜一到禮拜五 8:30–17:30</li></ul></div>
               </div>
               <div class="pt-4 border-t theme-border text-xs theme-text-muted"><span>© 2026 GLOW @jingdeglow</span></div>
