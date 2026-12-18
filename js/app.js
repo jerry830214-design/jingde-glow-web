@@ -452,59 +452,20 @@ const JGApp = {
       <footer class="border-t theme-border theme-bg-secondary mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <!-- 店鋪招牌圖像印記 -->
-            <div class="lg:col-span-4">
-              <div class="max-w-[260px] rounded-xl overflow-hidden border theme-border-strong shadow-lg cursor-pointer" onclick="JGApp.openLightbox('${JG_ASSETS.brandSign}', '景德微光選品｜Jingde & Glow 品牌店鋪視覺')">
-                <img src="${JG_ASSETS.brandSign}" alt="景德微光選品 店鋪圖像" class="w-full aspect-[3/4] object-cover hover:scale-105 transition duration-700">
-              </div>
-            </div>
-
-            <!-- 品牌敘事與導覽 -->
-            <div class="lg:col-span-8 space-y-8">
+            <div class="lg:col-span-4"><div class="max-w-[260px] rounded-xl overflow-hidden border theme-border-strong shadow-lg"><img src="assets/footer-cats.jpg" alt="GLOW 三貓" class="w-full aspect-[3/4] object-cover"></div></div>
+            <div class="lg:col-span-8 space-y-6">
               <div>
-                <p class="font-editorial text-xs tracking-[0.25em] uppercase theme-accent mb-2">Jingdezhen Handcrafted Porcelain</p>
-                <h3 class="font-serif-tc text-2xl sm:text-3xl font-bold theme-text-primary leading-snug">
-                  「白天是一座安靜的立體雕塑，<br class="sm:hidden">夜晚是為你守候的微光。」
-                </h3>
-                <p class="theme-text-secondary text-sm leading-relaxed mt-3 max-w-2xl">
-                  一位日本設計師跨越台灣與內地無數窯場的千里尋白——於世界瓷都江西景德鎮遇見沉睡千年的純淨高嶺土，經 1300°C 以上高溫窯火淬煉出「白如玉、薄如紙、聲如磬」的緻密質地。將日本當代極簡線條美學注入正統高溫白瓷工藝，讓真正的工藝走出博物館玻璃櫃，成為安頓心靈的日常陪伴。
-                </p>
+                <p class="font-editorial text-xs tracking-[0.25em] uppercase theme-accent mb-2">GLOW</p>
+                <h3 class="font-serif-tc text-2xl sm:text-3xl font-bold theme-text-primary">走出展廳，走進日常</h3>
+                <p class="theme-text-secondary text-sm leading-relaxed mt-3 max-w-2xl">GLOW 從微弱光芒滲透人生開始，做陪伴與治癒的陶瓷。希望每一件作品不只成為展品，也能走進你的生活，在忙碌之後安靜陪著你。</p>
+                <p class="theme-text-secondary text-sm leading-relaxed mt-2 max-w-2xl">我們把這份陪伴，交給景德鎮高溫白瓷。1300°C 窯火淬煉，白如玉、薄如紙、聲如磬。把工藝留給我們，把陪伴留給你。</p>
               </div>
-
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t theme-border text-sm">
-                <div>
-                  <h4 class="font-serif-tc font-bold theme-text-primary mb-3">藝廊導覽</h4>
-                  <ul class="space-y-2 theme-text-secondary">
-                    <li><a href="index.html" class="hover:underline">藝廊首頁</a></li>
-                    <li><a href="collections.html" class="hover:underline">全系列選品</a></li>
-                    <li><a href="craft.html" class="hover:underline">品牌故事與工藝</a></li>
-                    <li><a href="gifting.html" class="hover:underline">OMO 合作與企業禮贈</a></li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 class="font-serif-tc font-bold theme-text-primary mb-3">經典系列</h4>
-                  <ul class="space-y-2 theme-text-secondary">
-                    <li><a href="product.html?id=lamp-matte-black" class="hover:underline">霧面純黑鏤空貓咪燈</a></li>
-                    <li><a href="product.html?id=lamp-pearl-white" class="hover:underline">羊脂素白鏤空貓咪燈</a></li>
-                    <li><a href="product.html?id=lamp-royal-gold" class="hover:underline">典雅鎏金夜讀貓咪燈</a></li>
-                    <li><a href="product.html?id=teapot-lucky-cat" class="hover:underline">妙趣亮面白瓷瑞貓壺</a></li>
-                  </ul>
-                </div>
-                <div class="col-span-2 sm:col-span-1">
-                  <h4 class="font-serif-tc font-bold theme-text-primary mb-3">虛實服務與跨境直發</h4>
-                  <ul class="space-y-2 theme-text-secondary text-xs leading-relaxed">
-                    <li>✦ 實體展市／飯店立牌掃碼「免手提宅配」</li>
-                    <li>✦ 台灣本島防碎精裝宅配到府</li>
-                    <li>✦ 香港／新加坡／馬來西亞 順豐空運直發</li>
-                    <li>✦ 開箱破損 100% 免費補寄保固</li>
-                  </ul>
-                </div>
+                <div><h4 class="font-serif-tc font-bold theme-text-primary mb-3">藝廊導覽</h4><ul class="space-y-2 theme-text-secondary"><li><a href="collections.html" class="hover:underline">全系列產品</a></li><li><a href="craft.html" class="hover:underline">品牌故事</a></li></ul></div>
+                <div><h4 class="font-serif-tc font-bold theme-text-primary mb-3">陪伴系列</h4><ul class="space-y-2 theme-text-secondary"><li><a href="collections.html" class="hover:underline">藤貓の森</a></li></ul></div>
+                <div><h4 class="font-serif-tc font-bold theme-text-primary mb-3">聯絡我們</h4><ul class="space-y-2 theme-text-secondary"><li><a href="gifting.html" class="hover:underline">企業禮贈諮詢</a></li><li><a href="mailto:asd900079@ssunion.com.tw" class="hover:underline">asd900079@ssunion.com.tw</a></li><li>禮拜一到禮拜五 8:30–17:30</li></ul></div>
               </div>
-
-              <div class="pt-4 border-t theme-border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs theme-text-muted">
-                <span>© 2026 景德微光選品 Jingde &amp; Glow. All Rights Reserved.</span>
-                <span>Phase 1 Gallery Prototype — Ready for Stripe &amp; OMO Commerce Integration</span>
-              </div>
+              <div class="pt-4 border-t theme-border text-xs theme-text-muted"><span>© 2026 GLOW @jingdeglow</span></div>
             </div>
           </div>
         </div>
