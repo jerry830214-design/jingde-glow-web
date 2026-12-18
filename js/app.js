@@ -383,7 +383,7 @@ const JGApp = {
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
           <!-- 品牌標誌 -->
           <a href="index.html" class="flex items-center gap-3 group shrink-0">
-            <div class="w-10 h-10 rounded-full overflow-hidden border theme-border-strong shadow-sm shrink-0">
+            <div class="w-14 h-14 rounded-full overflow-hidden border theme-border-strong shadow-sm shrink-0">
               <img src="assets/glow-logo.gif" alt="GLOW" class="w-full h-full object-cover">
             </div>
             <div>
@@ -408,7 +408,7 @@ const JGApp = {
 
           <!-- 右側：日／夜雙生切換開關 ＋ 選品袋 -->
           <div class="flex items-center gap-2.5 sm:gap-4">
-            <button type="button" onclick="JGApp.toggleTheme()" class="mode-switch-pill" aria-label="切換日間雕塑與夜間微光模式" title="一鍵體驗：日間立體雕塑 vs 夜間守候微光">
+            <button type="button" onclick="JGApp.toggleTheme()" class="mode-switch-pill hidden" aria-label="切換日間雕塑與夜間微光模式" title="一鍵體驗：日間立體雕塑 vs 夜間守候微光">
               <span class="mode-switch-option" data-mode="day">
                 <span>☀</span>
                 <span class="hidden sm:inline">日間雕塑</span>
@@ -419,12 +419,12 @@ const JGApp = {
               </span>
             </button>
 
-            <button type="button" onclick="JGApp.openCart()" class="relative p-2.5 rounded-full border theme-border-strong hover:opacity-85 transition" aria-label="開啟選品袋">
+            <a href="https://www.zeczec.com/projects/Jingdeglow" target="_blank" rel="noopener" class="relative p-2.5 rounded-full border theme-border-strong hover:opacity-85 transition" aria-label="前往嘖嘖購買">
               <svg class="w-5 h-5 theme-text-primary" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
               </svg>
               <span class="jg-cart-count hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full text-[11px] font-bold flex items-center justify-center bg-amber-500 text-slate-950">0</span>
-            </button>
+            </a>
 
             <button type="button" onclick="document.getElementById('jg-mobile-nav').classList.toggle('hidden')" class="md:hidden p-2 rounded-lg border theme-border">
               <svg class="w-5 h-5 theme-text-primary" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -452,7 +452,7 @@ const JGApp = {
       <footer class="border-t theme-border theme-bg-secondary mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-4"><div class="max-w-[260px] rounded-xl overflow-hidden border theme-border-strong shadow-lg"><img src="assets/glow-logo.png?v=2" alt="GLOW Logo" class="w-full aspect-[3/4] object-cover"></div></div>
+            <div class="lg:col-span-4"><img src="assets/glow-logo.png?v=2" alt="GLOW Logo" class="w-[260px] max-w-full"></div>
             <div class="lg:col-span-8 space-y-6">
               <div>
                 <p class="font-editorial text-xs tracking-[0.25em] uppercase theme-accent mb-2">GLOW</p>
@@ -540,7 +540,7 @@ const JGApp = {
 
       <!-- 全域藝廊高清燈箱 -->
       <div id="jg-lightbox" class="hidden opacity-0 fixed inset-0 z-50 flex flex-col items-center justify-center p-4 sm:p-8 drawer-backdrop" onclick="JGApp.closeLightbox()">
-        <button class="absolute top-5 right-5 w-10 h-10 rounded-full bg-black/60 text-white text-lg flex items-center justify-center hover:bg-black" aria-label="關閉預覽">✕</button>
+        <button class="absolute top-5 right-5 w-14 h-14 rounded-full bg-black/60 text-white text-lg flex items-center justify-center hover:bg-black" aria-label="關閉預覽">✕</button>
         <img id="jg-lightbox-img" src="" alt="高清鑑賞" class="max-h-[82vh] max-w-[92vw] rounded-xl shadow-2xl object-contain border border-white/15" onclick="event.stopPropagation()">
         <p id="jg-lightbox-caption" class="mt-3 text-xs sm:text-sm text-amber-100/90 font-serif-tc tracking-wide text-center"></p>
       </div>
@@ -550,15 +550,10 @@ const JGApp = {
 
   handleCheckoutPreview() {
     const cart = this.getCart();
-    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-    const shipSel = document.getElementById('jg-shipping-mode');
-    const shipText = shipSel ? shipSel.options[shipSel.selectedIndex].text : '';
-    const summaryEl = document.getElementById('jg-checkout-summary');
-    if (summaryEl) {
-      summaryEl.innerHTML = `共 <strong>${cart.reduce((s, i) => s + i.qty, 0)}</strong> 件手作藏品，合計 <strong>${this.formatCurrency(total)}</strong>。<br>已選配送模式：${shipText}。`;
-    }
-    this.closeCart();
-    document.getElementById('jg-checkout-toast').classList.remove('hidden');
+    if (!cart.length) return;
+    const lines = cart.map(i => `${i.name}／${i.finish}／數量 ${i.qty}／NT$ ${i.price * i.qty}`);
+    const body = encodeURIComponent('我想了解以下商品：\n' + lines.join('\n') + '\n\n我的聯絡方式：');
+    location.href = 'mailto:asd900079@ssunion.com.tw?subject=' + encodeURIComponent('GLOW 商品詢問') + '&body=' + body;
   },
 
   init() {
