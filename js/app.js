@@ -374,7 +374,7 @@ const JGApp = {
     const navItems = [
       { href: 'index.html', label: '藝廊首頁' },
       { href: 'craft.html', label: '品牌故事與工藝' },
-      { href: 'collections.html', label: '全系列選品' },
+      { href: 'collections.html', label: '藝廊商店' },
       { href: 'gifting.html', label: '空間合作與禮贈' }
     ];
 
@@ -461,7 +461,7 @@ const JGApp = {
                 <p class="theme-text-secondary text-sm leading-relaxed mt-2 max-w-2xl">我們把這份陪伴，交給景德鎮高溫白瓷。1300°C 窯火淬煉，白如玉、薄如紙、聲如磬。把工藝留給我們，把陪伴留給你。</p>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t theme-border text-sm">
-                <div><h4 class="font-serif-tc font-bold theme-text-primary mb-3">藝廊導覽</h4><ul class="space-y-2 theme-text-secondary"><li><a href="collections.html" class="hover:underline">全系列產品</a></li><li><a href="craft.html" class="hover:underline">品牌故事</a></li></ul></div>
+                <div><h4 class="font-serif-tc font-bold theme-text-primary mb-3">藝廊導覽</h4><ul class="space-y-2 theme-text-secondary"><li><a href="collections.html" class="hover:underline">藝廊商店</a></li><li><a href="craft.html" class="hover:underline">品牌故事</a></li></ul></div>
                 <div><h4 class="font-serif-tc font-bold theme-text-primary mb-3">陪伴系列</h4><ul class="space-y-2 theme-text-secondary"><li><a href="collections.html" class="hover:underline">藤貓の森</a></li></ul></div>
                 <div><h4 class="font-serif-tc font-bold theme-text-primary mb-3">聯絡我們</h4><ul class="space-y-2 theme-text-secondary"><li><a href="gifting.html" class="hover:underline">企業禮贈諮詢</a></li><li><a href="mailto:asd900079@ssunion.com.tw" class="hover:underline">asd900079@ssunion.com.tw</a></li><li>禮拜一到禮拜五 8:30–17:30</li></ul></div>
               </div>
@@ -493,7 +493,7 @@ const JGApp = {
               <div class="text-4xl">🏺</div>
               <p class="font-serif-tc text-base theme-text-primary">選品袋目前尚無藏品</p>
               <p class="text-xs theme-text-muted">探索一盞在夜晚為您守候的手作微光，或一尊吉祥入席的白瓷貓壺。</p>
-              <a href="collections.html" onclick="JGApp.closeCart()" class="inline-block mt-2 px-6 py-2.5 rounded-full text-xs font-medium btn-primary">前往全系列選品</a>
+              <a href="collections.html" onclick="JGApp.closeCart()" class="inline-block mt-2 px-6 py-2.5 rounded-full text-xs font-medium btn-primary">前往藝廊商店</a>
             </div>
             <div id="jg-cart-items"></div>
           </div>
