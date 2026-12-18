@@ -194,7 +194,7 @@ const JG_PRODUCTS = [
    ========================================================================== */
 const JGApp = {
   getTheme() {
-    return localStorage.getItem('jg_theme') || 'day';
+    return 'day';
   },
 
   setTheme(mode) {
@@ -452,7 +452,7 @@ const JGApp = {
       <footer class="border-t theme-border theme-bg-secondary mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-4"><div class="max-w-[260px] rounded-xl overflow-hidden border theme-border-strong shadow-lg"><img src="assets/footer-cats.jpg" alt="GLOW 三貓" class="w-full aspect-[3/4] object-cover"></div></div>
+            <div class="lg:col-span-4"><div class="max-w-[260px] rounded-xl overflow-hidden border theme-border-strong shadow-lg"><img src="assets/glow-logo.png" alt="GLOW 三貓" class="w-full aspect-[3/4] object-cover"></div></div>
             <div class="lg:col-span-8 space-y-6">
               <div>
                 <p class="font-editorial text-xs tracking-[0.25em] uppercase theme-accent mb-2">GLOW</p>
