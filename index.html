@@ -100,6 +100,6 @@ document.querySelectorAll('.exhibit').forEach((el,i)=>{el.addEventListener('mous
       }).join('');
     });
   </script>
-</body>
+<script>/*mobile-swipe*/if(innerWidth<=768){const h=document.querySelector(".hall");if(h&&!h.parentElement.classList.contains("swipe-wrap")){const w=document.createElement("div");w.className="swipe-wrap";w.style.cssText="overflow-x:auto;-webkit-overflow-scrolling:touch;width:100vw;margin-left:calc(50% - 50vw)";h.parentNode.insertBefore(w,h);w.appendChild(h);h.style.width="160vw";h.style.margin="0";requestAnimationFrame(()=>w.scrollLeft=(w.scrollWidth-w.clientWidth)/2);}}</script></body>
 </html>
 
