@@ -452,7 +452,7 @@ const JGApp = {
       <footer class="border-t theme-border theme-bg-secondary mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-4"><img src="assets/glow-logo.png?v=2" alt="GLOW Logo" class="w-[260px] max-w-full"></div>
+            <div class="lg:col-span-4"><img src="assets/glow-logo.png?v=2" alt="GLOW Logo" class="w-[180px] lg:w-[260px] max-w-full mx-auto lg:mx-0 block"></div>
             <div class="lg:col-span-8 space-y-6">
               <div>
                 <p class="font-editorial text-xs tracking-[0.25em] uppercase theme-accent mb-2">GLOW</p>
