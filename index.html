@@ -11,13 +11,13 @@ footer{background:#f3ead9;color:#2b2721;padding:64px 8vw}
 footer h2{font-size:34px;margin:8px 0 18px}footer p{line-height:1.9;max-width:760px}
 .cols{display:flex;gap:80px;flex-wrap:wrap;border-top:1px solid #d8cbb2;margin-top:36px;padding-top:28px}
 .cols a{color:#2b2721;text-decoration:none;display:block;margin:8px 0}
-</style></head><body>
+.closeview{position:absolute;inset:0;z-index:8;display:none;background:#111}.closeview.on{display:block}.closeview img{width:100%;height:100%;object-fit:cover}.plate{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);background:#f5efe2;color:#222;padding:14px 28px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}.plate b{font-size:22px;letter-spacing:.2em}.plate span{display:block;font-size:13px;margin-top:6px;color:#555}.back{position:absolute;top:76px;right:22px;z-index:9;background:rgba(0,0,0,.6);color:#fff;border:1px solid #b08d4a;padding:8px 16px;cursor:pointer}</style></head><body>
 <section class="hall" id="hall">
 <nav><span class="logo">GLOW</span><span><a href="collections.html">藝廊商店</a><a href="craft.html">品牌故事</a><a href="gifting.html">企業禮贈諮詢</a><a href="https://www.instagram.com/jingdeglow/">IG</a></span></nav>
 <div class="zone" id="z1" data-name="蝶結び猫" data-x="11%" data-y="60%"></div>
 <div class="zone" id="z2" data-name="藤貓の森" data-x="34%" data-y="50%"></div>
 <div class="zone" id="z3" data-name="蝶結び子" data-x="40%" data-y="50%"></div>
-<div class="caption" id="cap"></div>
+<div class="caption" id="cap"></div><div class="closeview" id="cv"><img id="cvimg" src="assets/fuji-close.webp"><button class="back" id="back">回展廳</button><div class="plate"><b id="cvname">藤貓の森</b><span id="cvsub">陶瓷燭罩｜夜晚微光香氛</span></div></div>
 <a href="https://www.instagram.com/jingdeglow/" style="position:absolute;right:3%;top:20%;width:13%;height:38%;z-index:6" aria-label="IG"></a></section>
 <footer><div style="letter-spacing:.4em;color:#b08d4a">GLOW</div><h2>走出展廳，走進日常</h2>
 <p>GLOW 從微弱光芒滲透人生開始，做陪伴與治癒的陶瓷。希望每一件作品不只成為展品，也能走進你的生活，在忙碌之後安靜陪著你。</p>
@@ -29,8 +29,8 @@ footer h2{font-size:34px;margin:8px 0 18px}footer p{line-height:1.9;max-width:76
 <script>
 const hall=document.getElementById('hall'),cap=document.getElementById('cap');
 document.querySelectorAll('.zone').forEach(z=>{
- z.addEventListener('mouseenter',()=>{hall.style.transformOrigin=z.dataset.x+' '+z.dataset.y;hall.style.transform='scale(2.8)';cap.textContent=z.dataset.name;cap.style.opacity=1;});
+ z.addEventListener('mouseenter',()=>{hall.style.transformOrigin=z.dataset.x+' '+z.dataset.y;hall.style.transform='scale(1)';cap.textContent=z.dataset.name;cap.style.opacity=1;});
  z.addEventListener('mouseleave',()=>{hall.style.transform='scale(1)';cap.style.opacity=0;});
- z.addEventListener('click',()=>{if(z.dataset.name==='藤貓の森')location.href='product.html';});
+ z.addEventListener('click',()=>{const m={'藤貓の森':['assets/fuji-close.webp','陶瓷燭罩｜夜晚微光香氛'],'蝶結び猫':['assets/bow-close.webp','蝴蝶結貓'],'蝶結び子':['assets/bow-small-close.webp','小蝴蝶結貓']};const d=m[z.dataset.name];if(d){cvimg.src=d[0];cvname.textContent=z.dataset.name;cvsub.textContent=d[1];cv.classList.add('on')};});
 });
-</script></body></html>
+document.getElementById('back').onclick=()=>document.getElementById('cv').classList.remove('on');</script></body></html>
