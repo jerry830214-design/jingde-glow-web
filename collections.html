@@ -1,17 +1,17 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>藝廊商店｜GLOW</title><style>body{margin:0;font-family:sans-serif}.hall{position:relative;height:100vh;overflow:hidden}.bg{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}.zone{position:absolute;cursor:pointer;z-index:3}.plate{position:absolute;right:5%;bottom:8%;background:#fff;padding:16px 22px;border-radius:10px;opacity:0;transition:.4s;z-index:4}.plate.on{opacity:1}.plate a{background:#111;color:#fff;padding:8px 16px;text-decoration:none;border-radius:20px;display:inline-block;margin-top:8px}nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:18px 28px;z-index:5}nav a{color:#111;margin-left:16px;text-decoration:none}</style></head><body>
 <section class="hall"><img class="bg" id="bg" src="assets/shop-hall.webp">
 <nav><b>GLOW</b><span><a href="index.html">展廳</a><a href="craft.html">品牌故事</a><a href="gifting.html">企業禮贈諮詢</a></span></nav>
-<div class="zone" data-n="蝶結び子" data-s="小蝴蝶結貓" data-x="5%" data-y="55%" style="left:0;top:45%;width:10%;height:25%"></div>
-<div class="zone" data-n="蝶結び猫" data-s="蝴蝶結貓" data-x="15%" data-y="55%" style="left:10%;top:45%;width:10%;height:25%"></div>
-<div class="zone" data-n="藤貓の森" data-s="陶瓷燭罩｜夜晚微光香氛" data-x="24%" data-y="52%" style="left:20%;top:42%;width:9%;height:22%"></div>
-<div class="plate" id="plate"><b id="pn"></b><div id="ps"></div><a href="https://www.zeczec.com/projects/Jingdeglow">前往購買</a> <button onclick="reset()">回商店</button></div>
+<div class="zone" data-img="assets/bow-small-front.webp" data-n="蝶結び子" data-s="小蝴蝶結貓" data-x="5%" data-y="55%" style="left:0;top:45%;width:10%;height:25%"></div>
+<div class="zone" data-img="assets/bow-front.webp" data-n="蝶結び猫" data-s="蝴蝶結貓" data-x="15%" data-y="55%" style="left:10%;top:45%;width:10%;height:25%"></div>
+<div class="zone" data-img="assets/fuji-front.webp" data-n="藤貓の森" data-s="陶瓷燭罩｜夜晚微光香氛" data-x="24%" data-y="52%" style="left:20%;top:42%;width:9%;height:22%"></div>
+<img id="front" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) translateX(60px);height:78vh;opacity:0;transition:.8s;z-index:2;border-radius:12px"><style>#front.on{opacity:1;transform:translate(-50%,-50%)}</style><div class="plate" id="plate"><b id="pn"></b><div id="ps"></div><a href="https://www.zeczec.com/projects/Jingdeglow">前往購買</a> <button onclick="reset()">回商店</button></div>
 </section><script>
 const bg=document.getElementById('bg'),plate=document.getElementById('plate');
-function reset(){bg.style.transform='scale(1)';plate.classList.remove('on')}
-document.querySelectorAll('.zone').forEach(z=>z.onclick=()=>{bg.style.transformOrigin=z.dataset.x+' '+z.dataset.y;bg.style.transform='scale(3.2)';pn.textContent=z.dataset.n;ps.textContent=z.dataset.s;plate.classList.add('on')});
+function reset(){bg.style.transform='scale(1)';plate.classList.remove('on');front.classList.remove('on')}
+document.querySelectorAll('.zone').forEach(z=>z.onclick=()=>{bg.style.transform='translateX(-18%) scale(1.15)';front.src=z.dataset.img;front.classList.add('on');pn.textContent=z.dataset.n;ps.textContent=z.dataset.s;plate.classList.add('on')});
 </script><style>@media(max-width:700px){.hall{display:none}.mobile{display:block}.mobile section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f7f3ec;padding:24px}.mobile img{width:86vw;border-radius:12px}.mobile a{background:#111;color:#fff;padding:10px 20px;border-radius:20px;text-decoration:none}}@media(min-width:701px){.mobile{display:none}}</style>
 <div class="mobile">
-<section><img src="assets/bow-small-close.webp"><h2>蝶結び子</h2><p>小蝴蝶結貓</p><a href="https://www.zeczec.com/projects/Jingdeglow">前往購買</a></section>
-<section><img src="assets/bow-close.webp"><h2>蝶結び猫</h2><p>蝴蝶結貓</p><a href="https://www.zeczec.com/projects/Jingdeglow">前往購買</a></section>
-<section><img src="assets/fuji-close.webp"><h2>藤貓の森</h2><p>陶瓷燭罩｜夜晚微光香氛</p><a href="https://www.zeczec.com/projects/Jingdeglow">前往購買</a></section>
+<section><img src="assets/bow-small-front.webp"><h2>蝶結び子</h2><p>小蝴蝶結貓</p><a href="https://www.zeczec.com/projects/Jingdeglow">前往購買</a></section>
+<section><img src="assets/bow-front.webp"><h2>蝶結び猫</h2><p>蝴蝶結貓</p><a href="https://www.zeczec.com/projects/Jingdeglow">前往購買</a></section>
+<section><img src="assets/fuji-front.webp"><h2>藤貓の森</h2><p>陶瓷燭罩｜夜晚微光香氛</p><a href="https://www.zeczec.com/projects/Jingdeglow">前往購買</a></section>
 </div></body></html>
