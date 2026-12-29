@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>藝廊商店｜GLOW</title><style>body{margin:0;font-family:sans-serif}.hall{position:relative;height:100vh;overflow:hidden}.bg{width:100%;height:100%;object-fit:cover;object-position:12% center;transition:transform 1.2s}.zone{position:absolute;cursor:pointer;z-index:3}.plate{position:absolute;right:5%;bottom:8%;background:#fff;padding:16px 22px;border-radius:10px;opacity:0;transition:.4s;z-index:4}.plate.on{opacity:1}.plate a{background:#111;color:#fff;padding:8px 16px;text-decoration:none;border-radius:20px;display:inline-block;margin-top:8px}nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:18px 28px;z-index:5}nav a{color:#111;margin-left:16px;text-decoration:none;white-space:nowrap}nav span{white-space:nowrap}</style></head><body>
-<section class="hall"><img class="bg" id="bg" src="assets/shop-hall.webp?v=14">
+<section class="hall"><img class="bg" id="bg" src="assets/shop-hall.webp?v=15">
 <nav><b></b><span><a href="index.html">展廳</a><a href="craft.html">品牌故事</a><a href="gifting.html">企業禮贈諮詢</a></span></nav>
 <div class="zone" data-img="assets/bow-small-front.webp?v=14" data-n="蝶結び子" data-s="小蝴蝶結貓" data-x="5%" data-y="55%" style="left:0;top:40%;width:10%;height:45%"></div>
 <div class="zone" data-img="assets/bow-front.webp?v=14" data-n="蝶結び猫" data-s="蝴蝶結貓" data-x="15%" data-y="55%" style="left:10%;top:40%;width:10%;height:45%"></div>
@@ -9,39 +9,9 @@
 const bg=document.getElementById('bg'),plate=document.getElementById('plate');
 function reset(){bg.style.transform='scale(1)';plate.classList.remove('on');front.classList.remove('on')}
 document.querySelectorAll('.zone').forEach(z=>z.onclick=()=>{bg.style.transformOrigin=z.dataset.x+' '+z.dataset.y;bg.style.transform='scale(1.35)';front.src=z.dataset.img;front.classList.add('on');pn.textContent=z.dataset.n;ps.textContent=z.dataset.s;plate.classList.add('on')});
-</script><style>@media(max-width:700px){
-.hall{display:none}.mobile{display:block;background:#f7f3ec;color:#222;font-family:sans-serif}
-.m-nav{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:rgba(255,252,246,.94);border-bottom:1px solid #e5dccb}
-.m-nav b{letter-spacing:.18em}.m-nav a{color:#222;text-decoration:none;margin-left:14px;font-size:14px;white-space:nowrap}
-.m-door{min-height:72vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px 0;background:linear-gradient(#fffdf8 0%,#f3ecdd 62%,#e8dcc4 100%)}
-.m-door small{letter-spacing:.35em;color:#8a7a5c}.m-door h1{font-size:40px;margin:14px 0 8px;font-weight:600}.m-door p{margin:0;color:#5c5344}
-.m-floor{width:100%;height:26vh;margin-top:36px;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(120,95,60,.18) 46px 48px),linear-gradient(#d9c8a6,#b99c6e);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
-.m-arrow{font-size:26px;color:#8a7a5c;margin-top:18px}
-.m-aisle{height:16vh;background:linear-gradient(90deg,#e3d7bf 0 12%,#faf6ec 12% 88%,#e3d7bf 88% 100%)}
-.m-window{padding:8px 18px 28px}
-.m-glass{position:relative;overflow:hidden;border:10px solid #fffdf8;outline:1px solid #ddd2bd;border-radius:6px;box-shadow:0 18px 40px rgba(90,70,40,.18);background:#f5efe4}
-.m-glass img{display:block;width:100%;height:auto}
-.m-glass::after{content:"";position:absolute;inset:-20% -60%;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.38) 50%,transparent 58%);transform:translateX(var(--shine,-30%))}
-.m-card{background:#fffdf8;border:1px solid #e5dccb;border-radius:6px;padding:18px;margin-top:14px;text-align:center}
-.m-card h2{margin:0 0 6px;font-size:24px}.m-card p{margin:0 0 14px;color:#5c5344}
-.m-buy{display:inline-block;background:#111;color:#fff;padding:12px 26px;border-radius:24px;text-decoration:none}
-.m-soon{display:inline-block;color:#8a7a5c;border:1px solid #d8cbb0;padding:11px 24px;border-radius:24px}
-.m-counter{padding:44px 18px 56px;text-align:center;background:linear-gradient(#fffdf8,#f3ecdd)}
-.m-sign{letter-spacing:.4em;font-size:30px;margin-bottom:26px}
-.m-desk{height:110px;border-radius:6px 6px 0 0;background:linear-gradient(#c8a878,#a9824f);box-shadow:inset 0 14px 0 rgba(255,255,255,.25)}
-.m-counter p{color:#5c5344}.m-counter a{display:inline-block;margin:6px;background:#111;color:#fff;padding:12px 22px;border-radius:24px;text-decoration:none}
-.m-counter a.alt{background:transparent;color:#222;border:1px solid #b8a888}
-}@media(min-width:701px){.mobile{display:none}}</style>
+</script><style>@media(max-width:700px){.hall{display:block;height:auto;aspect-ratio:2480/1008}.bg{object-fit:contain;object-position:center}.mobile{display:none!important}.mobile{display:block}.mobile section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f7f3ec;padding:24px}.mobile img{width:86vw;border-radius:12px}.mobile a{background:#111;color:#fff;padding:10px 20px;border-radius:20px;text-decoration:none}}@media(min-width:701px){.mobile{display:none}}</style>
 <div class="mobile">
-<div class="m-nav"><b>GLOW</b><span><a href="index.html">展廳</a><a href="craft.html">品牌故事</a><a href="gifting.html">企業禮贈</a></span></div>
-<section class="m-door"><small>ART GALLERY SHOP</small><h1>藝廊商店</h1><p>往下滑，走進店裡慢慢看。</p><div class="m-arrow">↓</div><div class="m-floor"></div></section>
-<section class="m-window"><div class="m-glass"><img src="assets/fuji-front.webp?v=15" alt="藤貓の森"></div><div class="m-card"><h2>藤貓の森</h2><p>陶瓷燭罩｜夜晚微光香氛</p><a class="m-buy" href="https://www.zeczec.com/projects/Jingdeglow">前往嘖嘖購買</a></div></section>
-<div class="m-aisle"></div>
-<section class="m-window"><div class="m-glass"><img src="assets/bow-front.webp?v=15" alt="蝶結び猫"></div><div class="m-card"><h2>蝶結び猫</h2><p>蝴蝶結貓</p><span class="m-soon">尚未販售</span></div></section>
-<div class="m-aisle"></div>
-<section class="m-window"><div class="m-glass"><img src="assets/bow-small-front.webp?v=15" alt="蝶結び子"></div><div class="m-card"><h2>蝶結び子</h2><p>小蝴蝶結貓</p><span class="m-soon">尚未販售</span></div></section>
-<section class="m-counter"><div class="m-sign">GLOW</div><div class="m-desk"></div><p>逛到櫃台了。有問題，或想談企業禮贈，這邊請。</p><a href="gifting.html">企業禮贈諮詢</a><a class="alt" href="https://www.instagram.com/jingdeglow/">IG @jingdeglow</a></section>
-</div>
-<script>
-(function(){var g=document.querySelectorAll('.m-glass');function f(){g.forEach(function(el){var r=el.getBoundingClientRect();var t=(window.innerHeight-r.top)/(window.innerHeight+r.height);t=Math.max(0,Math.min(1,t));el.style.setProperty('--shine',(-30+t*60)+'%')})}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
-</script></body></html>
+<section><img src="assets/bow-small-front.webp?v=14"><h2>蝶結び子</h2><p>小蝴蝶結貓</p><a href="https://www.zeczec.com/projects/Jingdeglow">前往購買</a></section>
+<section><img src="assets/bow-front.webp?v=14"><h2>蝶結び猫</h2><p>蝴蝶結貓</p><a href="https://www.zeczec.com/projects/Jingdeglow">前往購買</a></section>
+<section><img src="assets/fuji-front.webp?v=14"><h2>藤貓の森</h2><p>陶瓷燭罩｜夜晚微光香氛</p><a href="https://www.zeczec.com/projects/Jingdeglow">前往購買</a></section>
+</div></body></html>
